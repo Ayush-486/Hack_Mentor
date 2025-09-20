@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon Planner - HackMentor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .prose h3 { font-size: 1.25rem; font-weight: 600; margin-top: 1.5em; margin-bottom: 0.5em; }
+        .prose h4 { font-size: 1.1rem; font-weight: 600; margin-top: 1em; margin-bottom: 0.5em; }
+        .prose ul { list-style-type: disc; margin-left: 1.5em; }
+        .prose li { margin-bottom: 0.5em; }
+        .prose p { margin-bottom: 1em; }
+        .prose strong { color: #c7d2fe; }
+        .loader { border-top-color: #6366f1; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-200">
+
+    <!-- Header & Navigation -->
+    <header class="bg-slate-900/80 backdrop-blur-sm sticky top-0 z-50 border-b border-slate-700">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-white flex items-center space-x-2">
+                <svg class="w-8 h-8 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v11.494m-9-5.747h18M5.468 12.001l13.064 0M12 21.75c-5.385 0-9.75-4.365-9.75-9.75S6.615 2.25 12 2.25s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75z"></path></svg>
+                <span>HackMentor</span>
+            </a>
+            <div class="hidden md:flex items-center space-x-8">
+                 <a href="index.html" class="text-slate-300 hover:text-indigo-400 transition-colors">Home</a>
+                 <a href="home.html" class="text-slate-300 hover:text-indigo-400 transition-colors">Analyze</a>
+                 <a href="planner.html" class="text-indigo-400 font-semibold">Planner</a>
+                 <a href="team-space.html" class="text-slate-300 hover:text-indigo-400 transition-colors">Team Space</a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-slate-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 space-y-2">
+             <a href="index.html" class="block text-slate-300 hover:text-indigo-400 transition-colors py-2">Home</a>
+             <a href="home.html" class="block text-slate-300 hover:text-indigo-400 transition-colors py-2">Analyze</a>
+             <a href="planner.html" class="block text-indigo-400 font-semibold py-2">Planner</a>
+             <a href="team-space.html" class="block text-slate-300 hover:text-indigo-400 transition-colors py-2">Team Space</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12 md:py-20">
+        <section id="planner-section">
+            <h2 class="text-3xl md:text-4xl font-bold text-white text-center mb-4">Hackathon Success Planner</h2>
+            <p class="text-lg text-slate-400 max-w-2xl mx-auto text-center mb-12">
+                Answer a few questions and our AI will generate a strategic plan to help your team succeed and stay organized.
+            </p>
+
+            <form id="planner-form" class="max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label for="hackathon-hours" class="block text-lg font-medium text-slate-300 mb-2">Hackathon Duration (Hours)</label>
+                        <input type="number" id="hackathon-hours" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 focus:ring-2 focus:ring-indigo-500 focus:outline-none" placeholder="e.g., 24, 36, 48" min="1">
+                    </div>
+                    <div>
+                        <label for="team-members" class="block text-lg font-medium text-slate-300 mb-2">Number of Team Members</label>
+                        <input type="number" id="team-members" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 focus:ring-2 focus:ring-indigo-500 focus:outline-none" placeholder="e.g., 3, 4" min="1">
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <label for="project-idea" class="block text-lg font-medium text-slate-300 mb-2">Product Idea / Problem</label>
+                    <textarea id="project-idea" rows="3" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 focus:ring-2 focus:ring-indigo-500 focus:outline-none" placeholder="Briefly describe the core idea or the problem you are trying to solve."></textarea>
+                </div>
+                <div class="mb-6">
+                    <label for="solution-desc" class="block text-lg font-medium text-slate-300 mb-2">Proposed Solution & Key Features</label>
+                    <textarea id="solution-desc" rows="5" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 focus:ring-2 focus:ring-indigo-500 focus:outline-none" placeholder="Describe your solution and list the main features you want to build during the hackathon."></textarea>
+                </div>
+                <div class="text-center">
+                    <button type="submit" id="plan-button" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition-transform hover:scale-105 inline-flex items-center">
+                        Generate My Plan
+                    </button>
+                </div>
+            </form>
+        </section>
+        
+        <section id="plan-results-section" class="max-w-4xl mx-auto mt-16 hidden">
+            <h2 class="text-3xl font-bold text-white mb-6">Your Hackathon Game Plan</h2>
+             <div id="loader" class="flex justify-center items-center my-8 hidden">
+                <div class="loader w-12 h-12 border-4 border-slate-700 rounded-full"></div>
+                <p class="ml-4 text-slate-400">Generating your strategic plan...</p>
+            </div>
+            <div id="plan-container" class="bg-slate-800 border border-slate-700 rounded-xl p-6 md:p-8 prose text-slate-300 max-w-none">
+                <!-- Gemini API results will be injected here -->
+            </div>
+            <div id="error-container" class="hidden mt-4 bg-red-900/50 border border-red-700 text-red-300 p-4 rounded-lg">
+                <!-- Error messages will appear here -->
+            </div>
+        </section>
+    </main>
+    
+    <script>
+        // --- MOBILE MENU ---
+        document.addEventListener('DOMContentLoaded', function () {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        });
+        
+        // --- GEMINI API INTEGRATION ---
+        const plannerForm = document.getElementById('planner-form');
+        const planButton = document.getElementById('plan-button');
+        const planResultsSection = document.getElementById('plan-results-section');
+        const planContainer = document.getElementById('plan-container');
+        const loader = document.getElementById('loader');
+        const errorContainer = document.getElementById('error-container');
+
+        plannerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const hours = document.getElementById('hackathon-hours').value;
+            const members = document.getElementById('team-members').value;
+            const idea = document.getElementById('project-idea').value;
+            const solution = document.getElementById('solution-desc').value;
+
+            if (!hours || !members || !idea.trim() || !solution.trim()) {
+                showError("Please fill out all fields to generate a plan.");
+                return;
+            }
+
+            // --- UI Changes for Loading State ---
+            planResultsSection.classList.remove('hidden');
+            loader.classList.remove('hidden');
+            planContainer.innerHTML = '';
+            errorContainer.classList.add('hidden');
+            planButton.disabled = true;
+            planButton.innerHTML = 'Generating...';
+            
+            // --- Construct Prompt for Gemini ---
+            const systemPrompt = `You are an expert hackathon mentor and project manager. Your task is to create a strategic plan for a team based on their project details. The plan should be realistic for the given timeframe and team size. Structure your response in Markdown with the following sections:
+
+### 1. Expected Outcome & Minimum Viable Product (MVP)
+Based on the hackathon duration and team size, what is a realistic MVP? Define the core, must-have features that should be completed and functional for the final demo.
+
+### 2. High-Level Timeline
+Break down the hackathon into phases (e.g., for a 24-hour hackathon: Hours 1-3, Hours 4-12, Hours 13-20, Hours 21-24). Assign key goals to each phase, such as Setup, Core Development, Feature Freeze & Bug Fixing, and Pitch Practice.
+
+### 3. Task Division for ${members} Members
+Divide the necessary work into distinct roles and assign tasks to each team member. Create a list of tasks for "Member 1", "Member 2", etc. The roles should be logical (e.g., Frontend, Backend, UI/UX, Presentation). Be specific with the tasks. For example:
+- **Member 1 (Frontend):** Set up React project, build login page UI, connect to backend API for user authentication.
+- **Member 2 (Backend):** Design database schema, set up Express server, create API endpoints for user registration and login.
+- **Member 3 (UI/UX & Pitch):** Create a simple logo and color scheme, design the main dashboard view, prepare the slide deck for the final presentation.
+
+### 4. Key Success Metrics
+What 2-3 things should the team focus on to have a successful hackathon? (e.g., A functional live demo, a clear and concise pitch, a well-designed UI).`;
+
+            const userQuery = `Here are the hackathon project details:
+- **Hackathon Duration:** ${hours} hours
+- **Team Size:** ${members} members
+- **Project Idea/Problem:** ${idea}
+- **Proposed Solution & Features:** ${solution}`;
+
+            // --- API Call ---
+            try {
+                const apiKey = "AIzaSyACQUre7Vlhj8F37UoH2eS9mvEEAJQDBvI";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: {
+                        parts: [{ text: systemPrompt }]
+                    },
+                };
+                
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API Error: ${response.status} ${response.statusText}`);
+                }
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const planText = candidate.content.parts[0].text;
+                    planContainer.innerHTML = marked.parse(planText);
+                } else {
+                    throw new Error("Received an invalid response from the planning service.");
+                }
+
+            } catch (error) {
+                console.error("Error fetching plan:", error);
+                showError("Sorry, we couldn't generate a plan at this time. Please try again later.");
+            } finally {
+                // --- Reset UI ---
+                loader.classList.add('hidden');
+                planButton.disabled = false;
+                planButton.innerHTML = 'Generate My Plan';
+            }
+        });
+        
+        function showError(message) {
+            errorContainer.textContent = message;
+            errorContainer.classList.remove('hidden');
+            planResultsSection.classList.remove('hidden');
+        }
+
+    </script>
+</body>
+</html>
+

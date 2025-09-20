@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyze Project - HackMentor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .prose h3 { font-size: 1.25rem; font-weight: 600; margin-top: 1.5em; margin-bottom: 0.5em; border-bottom: 1px solid #4a5568; padding-bottom: 0.25em;}
+        .prose ul { list-style-type: disc; margin-left: 1.5em; }
+        .prose li { margin-bottom: 0.5em; }
+        .prose strong { color: #a0aec0; }
+        .loader-dot { animation: bounce 1.4s infinite ease-in-out both; }
+        .loader-dot:nth-child(2) { animation-delay: -0.16s; }
+        .loader-dot:nth-child(3) { animation-delay: -0.32s; }
+        @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1.0); } }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-200">
+
+    <header class="bg-slate-900/80 backdrop-blur-sm sticky top-0 z-50 border-b border-slate-700">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-white flex items-center space-x-2">
+                <svg class="w-8 h-8 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v11.494m-9-5.747h18M5.468 12.001l13.064 0M12 21.75c-5.385 0-9-75-4.365-9.75S6.615 2.25 12 2.25s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75z"></path></svg>
+                <span>HackMentor</span>
+            </a>
+            <div class="hidden md:flex items-center space-x-8">
+                 <a href="index.html" class="text-slate-300 hover:text-indigo-400">Home</a>
+                 <a href="home.html" class="text-indigo-400 font-semibold">Analyze</a>
+                 <a href="team-space.html" class="text-slate-300 hover:text-indigo-400">Team Space</a>
+                 <a href="planner.html" class="text-slate-300 hover:text-indigo-400">Planner</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-white">AI Project Analyzer</h1>
+                <p class="text-slate-400 mt-4 text-lg">Get instant, expert-level feedback on your hackathon idea.</p>
+            </div>
+            <form id="analysis-form" class="bg-slate-800/50 p-8 rounded-lg border border-slate-700 space-y-6">
+                <div>
+                    <label for="abstract" class="block text-sm font-medium text-slate-300 mb-2">Project Abstract</label>
+                    <textarea id="abstract" rows="4" class="w-full bg-slate-800 border border-slate-600 rounded-lg p-3" placeholder="Paste your project's elevator pitch or abstract here..." required></textarea>
+                </div>
+                 <div>
+                    <label for="readme" class="block text-sm font-medium text-slate-300 mb-2">README Content</label>
+                    <textarea id="readme" rows="8" class="w-full bg-slate-800 border border-slate-600 rounded-lg p-3" placeholder="Paste the content of your README.md file here." required></textarea>
+                </div>
+                <div>
+                    <label for="features" class="block text-sm font-medium text-slate-300 mb-2">Key Features & Tech Stack</label>
+                    <textarea id="features" rows="6" class="w-full bg-slate-800 border border-slate-600 rounded-lg p-3" placeholder="List the core features and the technology you plan to use (e.g., React, Python, Firebase)..." required></textarea>
+                </div>
+                <div class="text-center">
+                    <button type="submit" id="analyze-button" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition-transform transform hover:scale-105 inline-block">Analyze My Project</button>
+                </div>
+            </form>
+
+             <div id="results-section" class="mt-12 hidden">
+                <h2 class="text-3xl font-bold text-white text-center mb-8">AI Mentor Feedback</h2>
+                <div id="loader" class="flex flex-col items-center justify-center h-full my-16 hidden">
+                    <div class="flex items-center gap-2 text-slate-400 text-lg"><div class="w-3 h-3 bg-slate-500 rounded-full loader-dot"></div><div class="w-3 h-3 bg-slate-500 rounded-full loader-dot"></div><div class="w-3 h-3 bg-slate-500 rounded-full loader-dot"></div></div>
+                    <p class="mt-4">Your AI Mentor is analyzing your submission...</p>
+                </div>
+                <div id="results-container" class="bg-slate-800/50 p-8 rounded-lg border border-slate-700 prose text-slate-300 max-w-none"></div>
+                <div id="error-container" class="hidden mt-4 bg-red-900/50 border border-red-700 text-red-300 p-4 rounded-lg"></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const projectForm = document.getElementById('analysis-form');
+        const analyzeButton = document.getElementById('analyze-button');
+        const resultsSection = document.getElementById('results-section');
+        const resultsContainer = document.getElementById('results-container');
+        const loader = document.getElementById('loader');
+        const errorContainer = document.getElementById('error-container');
+
+        projectForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const abstract = document.getElementById('abstract').value;
+            const readme = document.getElementById('readme').value;
+            const features = document.getElementById('features').value;
+
+            if (!abstract.trim() || !readme.trim() || !features.trim()) {
+                showError("Please fill out all fields to get the best analysis.");
+                return;
+            }
+
+            resultsSection.classList.remove('hidden');
+            loader.classList.remove('hidden');
+            resultsContainer.innerHTML = '';
+            errorContainer.classList.add('hidden');
+            analyzeButton.disabled = true;
+            analyzeButton.innerHTML = 'Analyzing...';
+            
+            const systemPrompt = `You are an expert startup mentor and hackathon judge...`; // Keep your existing prompt
+            const userQuery = `Here is the project information:\n- **Project Abstract:** ${abstract}\n- **README:** ${readme}\n- **Features:** ${features}`;
+
+            try {
+                // --- THIS IS THE FIX ---
+                const apiKey = "AIzaSyACQUre7Vlhj8F37UoH2eS9mvEEAJQDBvI"; // The full, correct API key is now here.
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: {
+                        parts: [{ text: systemPrompt }]
+                    },
+                };
+                
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API Error: ${response.status} ${response.statusText}`);
+                }
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const analysisText = candidate.content.parts[0].text;
+                    resultsContainer.innerHTML = marked.parse(analysisText);
+                } else {
+                    throw new Error("Received an invalid response from the analysis service.");
+                }
+
+            } catch (error) {
+                console.error("Error fetching analysis:", error);
+                showError("Sorry, we couldn't analyze your project at this time. Please check the console for details.");
+            } finally {
+                loader.classList.add('hidden');
+                analyzeButton.disabled = false;
+                analyzeButton.innerHTML = 'Analyze with AI Mentor';
+            }
+        });
+        
+        function showError(message) {
+            errorContainer.textContent = message;
+            errorContainer.classList.remove('hidden');
+            resultsSection.classList.remove('hidden');
+            loader.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

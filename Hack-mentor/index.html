@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>HackMentor - Turn Your Hackathon Idea into a Product</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <style>
+            body { font-family: 'Inter', sans-serif; }
+        </style>
+    </head>
+    <body class="bg-slate-900 text-slate-200">
+
+        <!-- Header & Navigation -->
+        <header class="bg-slate-900/80 backdrop-blur-sm sticky top-0 z-50 border-b border-slate-700">
+            <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <a href="index.html" class="text-2xl font-bold text-white flex items-center space-x-2">
+                    <svg class="w-8 h-8 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v11.494m-9-5.747h18M5.468 12.001l13.064 0M12 21.75c-5.385 0-9.75-4.365-9.75-9.75S6.615 2.25 12 2.25s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75z"></path></svg>
+                    <span>HackMentor</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-6">
+                     <a href="#features" class="text-slate-300 hover:text-indigo-400 transition-colors">Features</a>
+                     <a href="#pricing" class="text-slate-300 hover:text-indigo-400 transition-colors">Pricing</a>
+                     <a href="login.html" class="text-slate-300 hover:text-indigo-400 transition-colors">Log In</a>
+                     <a href="signup.html" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">Sign Up</a>
+                </div>
+                <button id="mobile-menu-button" class="md:hidden text-slate-300">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </nav>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 space-y-2">
+                 <a href="#features" class="block text-slate-300 hover:text-indigo-400 transition-colors py-2">Features</a>
+                 <a href="#pricing" class="block text-slate-300 hover:text-indigo-400 transition-colors py-2">Pricing</a>
+                 <a href="login.html" class="block text-slate-300 hover:text-indigo-400 transition-colors py-2">Log In</a>
+                 <a href="signup.html" class="block mt-2 text-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">Sign Up</a>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Hero Section -->
+            <section id="hero" class="text-center py-20 px-6">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 leading-tight">Turn Your Hackathon Idea into a Market-Ready Product</h1>
+                <p class="text-lg text-slate-400 max-w-2xl mx-auto mb-8">From a weekend project to a viable startup. HackMentor is your AI co-pilot for structured feedback, planning, and collaboration.</p>
+                <a href="signup.html" role="button" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition-transform transform hover:scale-105 inline-block">Sign Up for Free</a>
+            </section>
+
+            <!-- Features Section -->
+            <section id="features" class="py-20 bg-slate-900/50">
+                 <div class="container mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white">All The Tools You Need To Succeed</h2>
+                        <p class="text-lg text-slate-400 max-w-2xl mx-auto mt-4">HackMentor provides a complete suite of AI-powered tools designed for hackathon teams.</p>
+                    </div>
+                    <!-- Feature 1: AI Analysis -->
+                    <div class="grid md:grid-cols-2 gap-12 items-center mb-20">
+                        <div class="order-2 md:order-1">
+                            <h3 class="text-2xl font-bold text-white mb-4">Go From Idea to Insight Instantly</h3>
+                            <p class="text-slate-400 mb-4">Submit your project abstract, README, and feature list. Our AI Mentor analyzes your submission and provides expert-level feedback on potential improvements, scaling strategies, market fit, and technical risks.</p>
+                            <a href="home.html" class="text-indigo-400 font-semibold hover:text-indigo-300">Analyze Your Project &rarr;</a>
+                        </div>
+                        <div class="order-1 md:order-2">
+                            <img src="https://placehold.co/600x400/1e293b/4f46e5?text=AI+Analysis" alt="AI Analysis Dashboard" class="rounded-lg shadow-2xl">
+                        </div>
+                    </div>
+
+                    <!-- Feature 2: AI Planner -->
+                    <div class="grid md:grid-cols-2 gap-12 items-center mb-20">
+                        <div>
+                            <img src="https://placehold.co/600x400/1e293b/4f46e5?text=Strategic+Planner" alt="Strategic Planner Interface" class="rounded-lg shadow-2xl">
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-4">Build a Winning Game Plan</h3>
+                            <p class="text-slate-400 mb-4">Don't guess your way through the hackathon. Our AI Planner takes your project goals, team size, and timeframe to generate a realistic timeline and a clear division of tasks for every team member, ensuring everyone stays productive.</p>
+                            <a href="planner.html" class="text-indigo-400 font-semibold hover:text-indigo-300">Plan Your Hackathon &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Feature 3: Collaboration Hub -->
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div class="order-2 md:order-1">
+                            <h3 class="text-2xl font-bold text-white mb-4">Stay Synced with Your Team</h3>
+                            <p class="text-slate-400 mb-4">Create a dedicated space for your team to collaborate in real-time. Use the integrated chat to stay connected and brainstorm ideas with our AI Mentor directly within your conversation, keeping your project moving forward 24/7.</p>
+                            <a href="team-space.html" class="text-indigo-400 font-semibold hover:text-indigo-300">Create a Team Space &rarr;</a>
+                        </div>
+                        <div class="order-1 md:order-2">
+                            <img src="https://placehold.co/600x400/1e293b/4f46e5?text=Team+Collaboration" alt="Team Collaboration Chat" class="rounded-lg shadow-2xl">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pricing Section -->
+            <section id="pricing" class="py-20">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white">Simple, Transparent Pricing</h2>
+                        <p class="text-lg text-slate-400 max-w-2xl mx-auto mt-4">Choose the plan that's right for your team's ambition.</p>
+                    </div>
+                    <div class="grid lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                        <!-- Hacker Plan -->
+                        <div class="bg-slate-800 rounded-lg p-8 border border-slate-700 flex flex-col">
+                            <h3 class="text-2xl font-bold text-white mb-4">Hacker</h3>
+                            <p class="text-4xl font-bold text-white mb-4">₹0</p>
+                            <p class="text-slate-400 mb-6 flex-grow">Perfect for individual use during a single hackathon.</p>
+                            <ul class="space-y-4 mb-8 text-slate-300">
+                                <li class="flex items-center"><svg class="w-5 h-5 text-indigo-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>1 AI Project Analysis</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-indigo-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>1 AI Hackathon Plan</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-indigo-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Team Space Access</li>
+                            </ul>
+                            <a href="signup.html" class="w-full text-center bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-6 rounded-lg">Sign Up</a>
+                        </div>
+
+                        <!-- Pro Team Plan -->
+                        <div class="bg-slate-800 rounded-lg p-8 border-2 border-indigo-500 flex flex-col relative">
+                            <span class="absolute top-0 right-8 -mt-3 bg-indigo-500 text-white text-xs font-bold px-3 py-1 rounded-full">MOST POPULAR</span>
+                            <h3 class="text-2xl font-bold text-white mb-4">Pro Team</h3>
+                            <p class="text-4xl font-bold text-white mb-2">₹29<span class="text-lg font-normal text-slate-400">/mo</span></p>
+                            <p class="text-sm text-slate-400 mb-4">Billed monthly — ₹299/yr (save 14%)</p>
+                            <p class="text-slate-400 mb-6 flex-grow">For serious teams who want to continue their project post-hackathon.</p>
+                             <ul class="space-y-4 mb-8 text-slate-300">
+                                <li class="flex items-center"><svg class="w-5 h-5 text-indigo-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Unlimited AI Analyses</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-indigo-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Unlimited AI Plans</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-indigo-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Priority Support</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-indigo-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Advanced Collaboration Tools</li>
+                            </ul>
+                            <div class="grid grid-cols-2 gap-4">
+                                <a href="checkout.html?plan=pro&period=monthly" class="w-full text-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg">Choose Monthly</a>
+                                <a href="checkout.html?plan=pro&period=yearly" class="w-full text-center bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-6 rounded-lg">Choose Yearly</a>
+                            </div>
+                        </div>
+                    
+                        <!-- Accelerator Plan -->
+                        <div class="bg-slate-800 rounded-lg p-8 border border-slate-700 flex flex-col">
+                            <h3 class="text-2xl font-bold text-white mb-4">Accelerator</h3>
+                            <p class="text-4xl font-bold text-white mb-4">Yearly Plan</p>
+                            <p class="text-sm text-slate-400 mb-4">₹4999 / year (best for organizations)</p>
+                            <p class="text-slate-400 mb-6 flex-grow">For hackathon organizers, incubators, and educational institutions.</p>
+                             <ul class="space-y-4 mb-8 text-slate-300">
+                                <li class="flex items-center"><svg class="w-5 h-5 text-indigo-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Bulk Licenses for Participants</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-indigo-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Custom Integrations</li>
+                                <li class="flex items-center"><svg class="w-5 h-5 text-indigo-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Dedicated Support Manager</li>
+                            </ul>
+                            <div class="grid grid-cols-2 gap-4">
+                                <a href="checkout.html?plan=accelerator&period=monthly" class="w-full text-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg">Choose Monthly</a>
+                                <a href="checkout.html?plan=accelerator&period=yearly" class="w-full text-center bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-6 rounded-lg">Choose Yearly</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <script>
+            // --- MOBILE MENU ---
+            document.addEventListener('DOMContentLoaded', function () {
+                const mobileMenuButton = document.getElementById('mobile-menu-button');
+                const mobileMenu = document.getElementById('mobile-menu');
+                mobileMenuButton.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            });
+        </script>
+    </body>
+    </html>
+                 </div>
+             </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800/50 border-t border-slate-700 mt-20">
+        <div class="container mx-auto px-6 py-8 text-center text-slate-400">
+            <p>&copy; 2024 HackMentor. All Rights Reserved.</p>
+            <p class="text-sm mt-2">Built to keep great ideas alive.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        });
+    </script>
+
+</body>
+
+</html>

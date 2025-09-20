@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In - HackMentor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-200 flex flex-col min-h-screen">
+
+    <header class="bg-slate-900/80 backdrop-blur-sm sticky top-0 z-50 border-b border-slate-700">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-white flex items-center space-x-2">
+                <svg class="w-8 h-8 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v11.494m-9-5.747h18M5.468 12.001l13.064 0M12 21.75c-5.385 0-9.75-4.365-9.75-9.75S6.615 2.25 12 2.25s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75z"></path></svg>
+                <span>HackMentor</span>
+            </a>
+            <div>
+                 <a href="signup.html" class="text-slate-300 hover:text-indigo-400 transition-colors">Sign Up</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center container mx-auto px-6 py-12">
+        <div class="w-full max-w-md">
+            <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-8 shadow-2xl">
+                <h2 class="text-3xl font-bold text-white text-center mb-2">Welcome Back</h2>
+                <p class="text-slate-400 text-center mb-8">Log in to your account to continue.</p>
+
+                <form id="login-form" class="space-y-6">
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-slate-300 mb-2">Email address</label>
+                        <input type="email" id="email" name="email" required class="w-full bg-slate-800 border border-slate-600 rounded-lg p-3 focus:ring-2 focus:ring-indigo-500 focus:outline-none" placeholder="you@example.com">
+                    </div>
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-slate-300 mb-2">Password</label>
+                        <input type="password" id="password" name="password" required class="w-full bg-slate-800 border border-slate-600 rounded-lg p-3 focus:ring-2 focus:ring-indigo-500 focus:outline-none" placeholder="••••••••">
+                    </div>
+                    <div>
+                        <button type="submit" id="login-button" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg transition-colors">
+                            Log In
+                        </button>
+                    </div>
+                </form>
+
+                <div class="relative my-8">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-slate-600"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="bg-slate-800/50 px-2 text-slate-400">Or continue with</span>
+                    </div>
+                </div>
+
+                <div>
+                    <button id="google-signin-button" class="w-full bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-4 rounded-lg transition-colors flex items-center justify-center">
+                        <svg class="w-5 h-5 mr-2" viewBox="0 0 48 48"><defs><path id="a" d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"/></defs><clipPath id="b"><use xlink:href="#a" overflow="visible"/></clipPath><path clip-path="url(#b)" fill="#FBBC05" d="M0 37V11l17 13z"/><path clip-path="url(#b)" fill="#EA4335" d="M0 11l17 13 7-6.1L48 14V0H0z"/><path clip-path="url(#b)" fill="#34A853" d="M0 37l30-23.5L48 14l-48 23z"/><path clip-path="url(#b)" fill="#4285F4" d="M48 48L17 24l-17 13z"/></svg>
+                        Sign in with Google
+                    </button>
+                </div>
+                
+                <div id="error-message" class="hidden mt-6 text-center bg-red-900/50 border border-red-700 text-red-300 p-3 rounded-lg"></div>
+
+                <p class="mt-8 text-center text-sm text-slate-400">
+                    Don't have an account? 
+                    <a href="signup.html" class="font-medium text-indigo-400 hover:text-indigo-300">Sign up</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+        // Initialize Firebase
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        const loginForm = document.getElementById('login-form');
+        const googleSigninButton = document.getElementById('google-signin-button');
+        const errorMessageContainer = document.getElementById('error-message');
+
+        // --- Handle Email/Password Login ---
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            errorMessageContainer.classList.add('hidden');
+
+            signInWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => {
+                    // Signed in successfully, redirect to the main app
+                    window.location.href = 'home.html';
+                })
+                .catch((error) => {
+                    let friendlyMessage = "Invalid email or password. Please try again.";
+                    // Firebase provides specific error codes for different login failures.
+                    if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+                        friendlyMessage = "Invalid credentials. Please check your email and password.";
+                    }
+                    errorMessageContainer.textContent = friendlyMessage;
+                    errorMessageContainer.classList.remove('hidden');
+                });
+        });
+
+        // --- Handle Google Sign-In ---
+        googleSigninButton.addEventListener('click', () => {
+            const provider = new GoogleAuthProvider();
+            errorMessageContainer.classList.add('hidden');
+
+            signInWithPopup(auth, provider)
+                .then((result) => {
+                    // Google sign-in successful, redirect
+                    window.location.href = 'home.html';
+                }).catch((error) => {
+                    let friendlyMessage = "Could not sign in with Google. Please try again.";
+                    if (error.code === 'auth/popup-closed-by-user') {
+                        friendlyMessage = "Sign-in popup was closed. Please try again.";
+                    }
+                    errorMessageContainer.textContent = friendlyMessage;
+                    errorMessageContainer.classList.remove('hidden');
+                });
+        });
+    </script>
+</body>
+</html>
